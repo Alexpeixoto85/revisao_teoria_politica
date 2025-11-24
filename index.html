@@ -1,0 +1,661 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - Revisão de Teoria Política</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .section-title {
+            background-color: #3498db;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 25px 0 15px 0;
+        }
+        .question {
+            background-color: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .question-number {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .options {
+            margin-left: 20px;
+        }
+        .option {
+            margin-bottom: 8px;
+        }
+        .open-question {
+            background-color: #e8f4f8;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .answer {
+            background-color: #d4edda;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            display: none;
+        }
+        .show-answer {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .submit-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: block;
+            margin: 20px auto;
+            transition: background-color 0.3s;
+        }
+        .submit-btn:hover {
+            background-color: #2980b9;
+        }
+        .result {
+            text-align: center;
+            font-size: 18px;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+        }
+        .correct {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .incorrect {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Quiz - Revisão de Teoria Política</h1>
+        <p>Prof. Dr. Darlan Lourenço - 2º Bimestre</p>
+    </div>
+
+    <form id="quiz-form">
+        <div class="section-title">Questões de Múltipla Escolha (40 questões)</div>
+        
+        <!-- Questão 1 -->
+        <div class="question">
+            <div class="question-number">1. Segundo Platão, qual seria o modelo ideal de governo?</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q1" value="a"> a) Democracia direta</div>
+                <div class="option"><input type="radio" name="q1" value="b"> b) Aristocracia do conhecimento</div>
+                <div class="option"><input type="radio" name="q1" value="c"> c) Oligarquia baseada na riqueza</div>
+                <div class="option"><input type="radio" name="q1" value="d"> d) Tirania esclarecida</div>
+            </div>
+        </div>
+
+        <!-- Questão 2 -->
+        <div class="question">
+            <div class="question-number">2. Qual a principal diferença metodológica entre Platão e Aristóteles no estudo da política?</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q2" value="a"> a) Platão defendia a observação empírica, enquanto Aristóteles priorizava a abstração</div>
+                <div class="option"><input type="radio" name="q2" value="b"> b) Aristóteles rejeitava a abstração das Ideias eternas e defendia a observação das cidades concretas</div>
+                <div class="option"><input type="radio" name="q2" value="c"> c) Platão valorizava o contexto histórico, enquanto Aristóteles defendia modelos universais</div>
+                <div class="option"><input type="radio" name="q2" value="d"> d) Ambos utilizavam o mesmo método, diferindo apenas nas conclusões</div>
+            </div>
+        </div>
+
+        <!-- Questão 3 -->
+        <div class="question">
+            <div class="question-number">3. Como Platão e Aristóteles concebem a justiça, respectivamente?</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q3" value="a"> a) Equidade e harmonia</div>
+                <div class="option"><input type="radio" name="q3" value="b"> b) Harmonia e equidade</div>
+                <div class="option"><input type="radio" name="q3" value="c"> c) Prudência e ordem rígida</div>
+                <div class="option"><input type="radio" name="q3" value="d"> d) Proporcionalidade e moderação</div>
+            </div>
+        </div>
+
+        <!-- Questão 4 -->
+        <div class="question">
+            <div class="question-number">4. Em "O Príncipe", Maquiavel define Virtù como:</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q4" value="a"> a) A bondade moral do governante</div>
+                <div class="option"><input type="radio" name="q4" value="b"> b) A capacidade de ação estratégica, ousadia e inteligência política</div>
+                <div class="option"><input type="radio" name="q4" value="c"> c) A sorte que favorece os governantes</div>
+                <div class="option"><input type="radio" name="q4" value="d"> d) A sabedoria filosófica necessária ao governo</div>
+            </div>
+        </div>
+
+        <!-- Questão 5 -->
+        <div class="question">
+            <div class="question-number">5. A metáfora do "leão e raposa" em Maquiavel representa:</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q5" value="a"> a) A necessidade de equilíbrio entre força e astúcia na política</div>
+                <div class="option"><input type="radio" name="q5" value="b"> b) A superioridade da força sobre a inteligência</div>
+                <div class="option"><input type="radio" name="q5" value="c"> c) A importância dos símbolos no exercício do poder</div>
+                <div class="option"><input type="radio" name="q5" value="d"> d) A relação entre governantes e governados</div>
+            </div>
+        </div>
+
+        <!-- Questão 6 -->
+        <div class="question">
+            <div class="question-number">6. Para Hobbes, o estado de natureza é caracterizado por:</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q6" value="a"> a) Paz e harmonia natural</div>
+                <div class="option"><input type="radio" name="q6" value="b"> b) Guerra de todos contra todos</div>
+                <div class="option"><input type="radio" name="q6" value="c"> c) Insegurança quanto à propriedade</div>
+                <div class="option"><input type="radio" name="q6" value="d"> d) Liberdade e bondade inata</div>
+            </div>
+        </div>
+
+        <!-- Questão 7 -->
+        <div class="question">
+            <div class="question-number">7. Locke, diferentemente de Hobbes, defende que o contrato social:</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q7" value="a"> a) Preserva direitos naturais como vida, liberdade e propriedade</div>
+                <div class="option"><input type="radio" name="q7" value="b"> b) Cria um soberano absoluto e indivisível</div>
+                <div class="option"><input type="radio" name="q7" value="c"> c) Representa apenas perda de liberdade</div>
+                <div class="option"><input type="radio" name="q7" value="d"> d) Deve expressar a vontade geral</div>
+            </div>
+        </div>
+
+        <!-- Questão 8 -->
+        <div class="question">
+            <div class="question-number">8. Rousseau defende que o contrato social cria:</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q8" value="a"> a) Um soberano absoluto</div>
+                <div class="option"><input type="radio" name="q8" value="b"> b) A preservação dos direitos naturais</div>
+                <div class="option"><input type="radio" name="q8" value="c"> c) A vontade geral</div>
+                <div class="option"><input type="radio" name="q8" value="d"> d) Um estado limitado por leis</div>
+            </div>
+        </div>
+
+        <!-- Questão 9 -->
+        <div class="question">
+            <div class="question-number">9. Para Hobbes, o estado civil representa:</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q9" value="a"> a) A realização plena da liberdade</div>
+                <div class="option"><input type="radio" name="q9" value="b"> b) Perda da liberdade total, mas ganho de segurança</div>
+                <div class="option"><input type="radio" name="q9" value="c"> c) A preservação do estado de natureza</div>
+                <div class="option"><input type="radio" name="q9" value="d"> d) A expressão da vontade geral</div>
+            </div>
+        </div>
+
+        <!-- Questão 10 -->
+        <div class="question">
+            <div class="question-number">10. Montesquieu defende a separação dos poderes principalmente para:</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q10" value="a"> a) Aumentar a eficiência do Estado</div>
+                <div class="option"><input type="radio" name="q10" value="b"> b) Evitar a concentração do poder e proteger a liberdade</div>
+                <div class="option"><input type="radio" name="q10" value="c"> c) Fortalecer o poder executivo</div>
+                <div class="option"><input type="radio" name="q10" value="d"> d) Implementar a democracia direta</div>
+            </div>
+        </div>
+
+        <!-- Questão 11 -->
+        <div class="question">
+            <div class="question-number">11. Para Hegel, o Estado representa:</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q11" value="a"> a) A expressão dos conflitos de classe</div>
+                <div class="option"><input type="radio" name="q11" value="b"> b) A realização da razão e da ética</div>
+                <div class="option"><input type="radio" name="q11" value="c"> c) Um instrumento de dominação burguesa</div>
+                <div class="option"><input type="radio" name="q11" value="d"> d) Uma etapa a ser superada pela revolução</div>
+            </div>
+        </div>
+
+        <!-- Questão 12 -->
+        <div class="question">
+            <div class="question-number">12. Marx concebe o Estado como:</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q12" value="a"> a) A realização da liberdade coletiva</div>
+                <div class="option"><input type="radio" name="q12" value="b"> b) Expressão dos conflitos de classe e instrumento da burguesia</div>
+                <div class="option"><input type="radio" name="q12" value="c"> c) O estágio mais elevado da vida ética</div>
+                <div class="option"><input type="radio" name="q12" value="d"> d) Mediador de interesses particulares e universais</div>
+            </div>
+        </div>
+
+        <!-- Questão 13 -->
+        <div class="question">
+            <div class="question-number">13. A síntese do pensamento de Hegel e Marx pode ser expressa como:</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q13" value="a"> a) Hegel vê o Estado como problema; Marx, como solução</div>
+                <div class="option"><input type="radio" name="q13" value="b"> b) Hegel vê o Estado como solução; Marx, como problema</div>
+                <div class="option"><input type="radio" name="q13" value="c"> c) Ambos veem o Estado como realização da razão</div>
+                <div class="option"><input type="radio" name="q13" value="d"> d) Ambos defendem a abolição do Estado</div>
+            </div>
+        </div>
+
+        <!-- Questão 14 -->
+        <div class="question">
+            <div class="question-number">14. Para Marx, o proletariado é importante porque:</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q14" value="a"> a) Representa a classe dominante no capitalismo</div>
+                <div class="option"><input type="radio" name="q14" value="b"> b) Encarna a contradição do capitalismo e sua libertação abole as classes</div>
+                <div class="option"><input type="radio" name="q14" value="c"> c) É a classe que detém os meios de produção</div>
+                <div class="option"><input type="radio" name="q14" value="d"> d) Realiza a liberdade por meio do Estado racional</div>
+            </div>
+        </div>
+
+        <!-- Questão 15 -->
+        <div class="question">
+            <div class="question-number">15. A diferença fundamental entre Hegel e Marx reside em que:</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q15" value="a"> a) Hegel confia nas instituições; Marx confia na ação coletiva e no conflito</div>
+                <div class="option"><input type="radio" name="q15" value="b"> b) Marx defende a manutenção do status quo</div>
+                <div class="option"><input type="radio" name="q15" value="c"> c) Hegel prega a revolução proletária</div>
+                <div class="option"><input type="radio" name="q15" value="d"> d) Marx valoriza a mediação institucional</div>
+            </div>
+        </div>
+
+        <!-- Questão 16 -->
+        <div class="question">
+            <div class="question-number">16. Segundo o texto, qual é o problema permanente da política que a proposta de Platão revela?</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q16" value="a"> a) Como financiar o Estado</div>
+                <div class="option"><input type="radio" name="q16" value="b"> b) Quem deve governar</div>
+                <div class="option"><input type="radio" name="q16" value="c"> c) Como garantir a liberdade individual</div>
+                <div class="option"><input type="radio" name="q16" value="d"> d) Como distribuir a riqueza</div>
+            </div>
+        </div>
+
+        <!-- Questão 17 -->
+        <div class="question">
+            <div class="question-number">17. A contribuição de Aristóteles para o pensamento político inclui:</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q17" value="a"> a) A defesa da abstração das Ideias eternas</div>
+                <div class="option"><input type="radio" name="q17" value="b"> b) A inauguração de uma visão política mais realista e sensível ao contexto</div>
+                <div class="option"><input type="radio" name="q17" value="c"> c) A proposta de governo pelos filósofos-reis</div>
+                <div class="option"><input type="radio" name="q17" value="d"> d) A defesa do contratualismo</div>
+            </div>
+        </div>
+
+        <!-- Questão 18 -->
+        <div class="question">
+            <div class="question-number">18. No Direito contemporâneo, as concepções de justiça de Platão e Aristóteles aparecem respectivamente como:</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q18" value="a"> a) Equidade e harmonia</div>
+                <div class="option"><input type="radio" name="q18" value="b"> b) Prudência e moderação</div>
+                <div class="option"><input type="radio" name="q18" value="c"> c) Harmonia nas constituições e equidade na aplicação caso a caso</div>
+                <div class="option"><input type="radio" name="q18" value="d"> d) Rigidez e flexibilidade absolutas</div>
+            </div>
+        </div>
+
+        <!-- Questão 19 -->
+        <div class="question">
+            <div class="question-number">19. A ruptura de Maquiavel com a tradição política anterior consiste em:</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q19" value="a"> a) Defender a bondade moral como fundamento do poder</div>
+                <div class="option"><input type="radio" name="q19" value="b"> b) Inaugurar a análise moderna do poder, rompendo com moralismos</div>
+                <div class="option"><input type="radio" name="q19" value="c"> c) Rejeitar qualquer consideração sobre a eficácia do governo</div>
+                <div class="option"><input type="radio" name="q19" value="d"> d) Defender o retorno aos ideais clássicos de governo</div>
+            </div>
+        </div>
+
+        <!-- Questão 20 -->
+        <div class="question">
+            <div class="question-number">20. O conceito de Fortuna em Maquiavel refere-se a:</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q20" value="a"> a) A capacidade estratégica do governante</div>
+                <div class="option"><input type="radio" name="q20" value="b"> b) As circunstâncias imprevistas que condicionam a ação humana</div>
+                <div class="option"><input type="radio" name="q20" value="c"> c) A astúcia necessária para governar</div>
+                <div class="option"><input type="radio" name="q20" value="d"> d) A força para impor a vontade</div>
+            </div>
+        </div>
+
+        <!-- Questão 21 -->
+        <div class="question">
+            <div class="question-number">21. Segundo Hobbes, o contrato social resulta em:</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q21" value="a"> a) Um Estado limitado por leis</div>
+                <div class="option"><input type="radio" name="q21" value="b"> b) Um soberano absoluto e indivisível</div>
+                <div class="option"><input type="radio" name="q21" value="c"> c) A expressão da vontade geral</div>
+                <div class="option"><input type="radio" name="q21" value="d"> d) A preservação integral da liberdade natural</div>
+            </div>
+        </div>
+
+        <!-- Questão 22 -->
+        <div class="question">
+            <div class="question-number">22. Locke defende que o Estado deve ser:</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q22" value="a"> a) Absoluto e indivisível</div>
+                <div class="option"><input type="radio" name="q22" value="b"> b) Limitado por leis, com o povo tendo direito de resistência</div>
+                <div class="option"><input type="radio" name="q22" value="c"> c) Expressão direta da vontade geral</div>
+                <div class="option"><input type="radio" name="q22" value="d"> d) Controlado pelos filósofos-reis</div>
+            </div>
+        </div>
+
+        <!-- Questão 23 -->
+        <div class="question">
+            <div class="question-number">23. Rousseau defende que o estado de natureza é:</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q23" value="a"> a) Uma guerra de todos contra todos</div>
+                <div class="option"><input type="radio" name="q23" value="b"> b) Pacífico, mas inseguro quanto à propriedade</div>
+                <div class="option"><input type="radio" name="q23" value="c"> c) Bom e livre, sendo a sociedade que corrompe o homem</div>
+                <div class="option"><input type="radio" name="q23" value="d"> d) Caracterizado pelo medo constante da morte violenta</div>
+            </div>
+        </div>
+
+        <!-- Questão 24 -->
+        <div class="question">
+            <div class="question-number">24. A questão hobbesiana sobre liberdade versus segurança ressurge atualmente em debates sobre:</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q24" value="a"> a) Vigilância, policiamento e estado de exceção</div>
+                <div class="option"><input type="radio" name="q24" value="b"> b) Distribuição de renda e justiça social</div>
+                <div class="option"><input type="radio" name="q24" value="c"> c) Educação pública universal</div>
+                <div class="option"><input type="radio" name="q24" value="d"> d) Federalismo e autonomia regional</div>
+            </div>
+        </div>
+
+        <!-- Questão 25 -->
+        <div class="question">
+            <div class="question-number">25. O princípio central de Montesquieu na separação dos poderes é:</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q25" value="a"> a) A eficiência administrativa</div>
+                <div class="option"><input type="radio" name="q25" value="b"> b) A autolimitação do poder para proteger a liberdade</div>
+                <div class="option"><input type="radio" name="q25" value="c"> c) O fortalecimento do executivo</div>
+                <div class="option"><input type="radio" name="q25" value="d"> d) A implementação da democracia direta</div>
+            </div>
+        </div>
+
+        <!-- Questão 26 -->
+        <div class="question">
+            <div class="question-number">26. Para Hegel, o Estado media:</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q26" value="a"> a) Os conflitos de classe</div>
+                <div class="option"><input type="radio" name="q26" value="b"> b) A relação entre burguesia e proletariado</div>
+                <div class="option"><input type="radio" name="q26" value="c"> c) Interesses particulares e universais</div>
+                <div class="option"><input type="radio" name="q26" value="d"> d) A vontade geral e a vontade individual</div>
+            </div>
+        </div>
+
+        <!-- Questão 27 -->
+        <div class="question">
+            <div class="question-number">27. Marx afirma que o Estado só deixará de ser instrumento de dominação quando:</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q27" value="a"> a) For controlado pelos filósofos</div>
+                <div class="option"><input type="radio" name="q27" value="b"> b) For substituído por um soberano absoluto</div>
+                <div class="option"><input type="radio" name="q27" value="c"> c) Houver superação da sociedade de classes</div>
+                <div class="option"><input type="radio" name="q27" value="d"> d) For estabelecida a vontade geral</div>
+            </div>
+        </div>
+
+        <!-- Questão 28 -->
+        <div class="question">
+            <div class="question-number">28. A diferença filosófica entre Hegel e Marx é que:</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q28" value="a"> a) Hegel é materialista; Marx é idealista</div>
+                <div class="option"><input type="radio" name="q28" value="b"> b) Hegel é idealista; Marx é materialista</div>
+                <div class="option"><input type="radio" name="q28" value="c"> c) Ambos são idealistas</div>
+                <div class="option"><input type="radio" name="q28" value="d"> d) Ambos são materialistas</div>
+            </div>
+        </div>
+
+        <!-- Questão 29 -->
+        <div class="question">
+            <div class="question-number">29. Para Marx, o proletariado é o agente histórico porque:</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q29" value="a"> a) É a classe que detém os meios de produção</div>
+                <div class="option"><input type="radio" name="q29" value="b"> b) Nada possui e, portanto, nada tem a perder</div>
+                <div class="option"><input type="radio" name="q29" value="c"> c) Representa os valores tradicionais</div>
+                <div class="option"><input type="radio" name="q29" value="d"> d) É a classe mais educada</div>
+            </div>
+        </div>
+
+        <!-- Questão 30 -->
+        <div class="question">
+            <div class="question-number">30. A diferença entre Hegel e Marx reflete-se no Direito como:</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q30" value="a"> a) Crença na reforma institucional versus transformação estrutural</div>
+                <div class="option"><input type="radio" name="q30" value="b"> b) Defesa do absolutismo versus democracia</div>
+                <div class="option"><input type="radio" name="q30" value="c"> c) Prioridade aos direitos individuais versus coletivos</div>
+                <div class="option"><input type="radio" name="q30" value="d"> d) Ênfase no direito natural versus positivo</div>
+            </div>
+        </div>
+
+        <!-- Questão 31 -->
+        <div class="question">
+            <div class="question-number">31. Segundo o texto, qual é a principal contribuição de Hobbes, Locke e Rousseau, respectivamente?</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q31" value="a"> a) Autoridade, direitos e democracia</div>
+                <div class="option"><input type="radio" name="q31" value="b"> b) Democracia, autoridade e direitos</div>
+                <div class="option"><input type="radio" name="q31" value="c"> c) Direitos, democracia e autoridade</div>
+                <div class="option"><input type="radio" name="q31" value="d"> d) Autoridade, democracia e direitos</div>
+            </div>
+        </div>
+
+        <!-- Questão 32 -->
+        <div class="question">
+            <div class="question-number">32. A metáfora maquiaveliana do "leão e raposa" antecipa a ideia contemporânea de:</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q32" value="a"> a) Moralismo político</div>
+                <div class="option"><input type="radio" name="q32" value="b"> b) Pragmatismo político</div>
+                <div class="option"><input type="radio" name="q32" value="c"> c) Idealismo político</div>
+                <div class="option"><input type="radio" name="q32" value="d"> d) Absolutismo político</div>
+            </div>
+        </div>
+
+        <!-- Questão 33 -->
+        <div class="question">
+            <div class="question-number">33. Para Locke, o estado de natureza é:</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q33" value="a"> a) Uma guerra de todos contra todos</div>
+                <div class="option"><input type="radio" name="q33" value="b"> b) Bom e livre, mas corrompido pela sociedade</div>
+                <div class="option"><input type="radio" name="q33" value="c"> c) Pacífico, mas inseguro quanto à propriedade</div>
+                <div class="option"><input type="radio" name="q33" value="d"> d) Caracterizado pelo medo constante da morte violenta</div>
+            </div>
+        </div>
+
+        <!-- Questão 34 -->
+        <div class="question">
+            <div class="question-number">34. A proposta política de Platão pode ser caracterizada como:</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q34" value="a"> a) Uma democracia baseada no voto universal</div>
+                <div class="option"><input type="radio" name="q34" value="b"> b) Uma aristocracia do conhecimento</div>
+                <div class="option"><input type="radio" name="q34" value="c"> c) Uma oligarquia baseada na riqueza</div>
+                <div class="option"><input type="radio" name="q34" value="d"> d) Uma tirania esclarecida</div>
+            </div>
+        </div>
+
+        <!-- Questão 35 -->
+        <div class="question">
+            <div class="question-number">35. A concepção de justiça em Aristóteles enfatiza:</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q35" value="a"> a) Harmonia e ordem rígida</div>
+                <div class="option"><input type="radio" name="q35" value="b"> b) Equidade, proporcionalidade e adequação à situação real</div>
+                <div class="option"><input type="radio" name="q35" value="c"> c) A imposição da lei sem exceções</div>
+                <div class="option"><input type="radio" name="q35" value="d"> d) A vontade do soberano</div>
+            </div>
+        </div>
+
+        <!-- Questão 36 -->
+        <div class="question">
+            <div class="question-number">36. O conceito de Virtù em Maquiavel NÃO inclui:</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q36" value="a"> a) Capacidade de ação estratégica</div>
+                <div class="option"><input type="radio" name="q36" value="b"> b) Ousadia e adaptação</div>
+                <div class="option"><input type="radio" name="q36" value="c"> c) Bondade moral incondicional</div>
+                <div class="option"><input type="radio" name="q36" value="d"> d) Inteligência política</div>
+            </div>
+        </div>
+
+        <!-- Questão 37 -->
+        <div class="question">
+            <div class="question-number">37. Para Rousseau, a liberdade no estado civil é:</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q37" value="a"> a) Totalmente perdida</div>
+                <div class="option"><input type="radio" name="q37" value="b"> b) Preservada integralmente</div>
+                <div class="option"><input type="radio" name="q37" value="c"> c) Transformada em liberdade coletiva pela vontade geral</div>
+                <div class="option"><input type="radio" name="q37" value="d"> d) Substituída pela segurança</div>
+            </div>
+        </div>
+
+        <!-- Questão 38 -->
+        <div class="question">
+            <div class="question-number">38. A separação de poderes proposta por Montesquieu tornou-se base para:</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q38" value="a"> a) O Estado constitucional moderno</div>
+                <div class="option"><input type="radio" name="q38" value="b"> b) O Estado absolutista</div>
+                <div class="option"><input type="radio" name="q38" value="c"> c) A sociedade sem classes</div>
+                <div class="option"><input type="radio" name="q38" value="d"> d) O governo dos filósofos-reis</div>
+            </div>
+        </div>
+
+        <!-- Questão 39 -->
+        <div class="question">
+            <div class="question-number">39. A visão de Hegel sobre a liberdade realiza-se por meio:</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q39" value="a"> a) Da ação revolucionária do proletariado</div>
+                <div class="option"><input type="radio" name="q39" value="b"> b) Do Estado racional</div>
+                <div class="option"><input type="radio" name="q39" value="c"> c) Da abolição das classes sociais</div>
+                <div class="option"><input type="radio" name="q39" value="d"> d) Do retorno ao estado de natureza</div>
+            </div>
+        </div>
+
+        <!-- Questão 40 -->
+        <div class="question">
+            <div class="question-number">40. Para Marx, a libertação do proletariado implica:</div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q40" value="a"> a) A abolição das classes e a libertação de toda a sociedade</div>
+                <div class="option"><input type="radio" name="q40" value="b"> b) O estabelecimento de uma nova classe dominante</div>
+                <div class="option"><input type="radio" name="q40" value="c"> c) A realização do Estado ético</div>
+                <div class="option"><input type="radio" name="q40" value="d"> d) A preservação da propriedade privada</div>
+            </div>
+        </div>
+
+        <div class="section-title">Questões Abertas (5 questões)</div>
+
+        <!-- Questão Aberta 1 -->
+        <div class="open-question">
+            <div class="question-number">1. Explique a diferença fundamental entre as concepções de justiça em Platão e Aristóteles e como essas concepções se refletem no Direito contemporâneo.</div>
+            <button class="show-answer" onclick="toggleAnswer('answer1')">Mostrar Resposta</button>
+            <div id="answer1" class="answer">
+                <p><strong>Resposta modelo:</strong> Para Platão, a justiça consiste na harmonia das partes da sociedade, onde cada indivíduo cumpre a função que lhe compete conforme sua natureza, estabelecendo uma ordem rígida. Já para Aristóteles, a justiça é entendida como equidade, proporcionalidade e adequação à situação real, enfatizando a prudência e moderação. No Direito contemporâneo, essas concepções se refletem respectivamente na busca pela harmonia nas constituições (visão platônica) e na aplicação da equidade caso a caso pelos juízes (visão aristotélica).</p>
+            </div>
+        </div>
+
+        <!-- Questão Aberta 2 -->
+        <div class="open-question">
+            <div class="question-number">2. Analise como a dicotomia entre Virtù e Fortuna em Maquiavel representa uma ruptura com o pensamento político tradicional e qual sua relevância para a compreensão do poder na atualidade.</div>
+            <button class="show-answer" onclick="toggleAnswer('answer2')">Mostrar Resposta</button>
+            <div id="answer2" class="answer">
+                <p><strong>Resposta modelo:</strong> Maquiavel rompe com a tradição política moralista ao introduzir os conceitos de Virtù (capacidade de ação estratégica, ousadia e inteligência política) e Fortuna (circunstâncias imprevistas que condicionam a ação). Esta ruptura inaugura uma análise realista do poder, onde a política não é vista como espaço de idealismos, mas de decisões em contextos incertos. Na atualidade, essa perspectiva permanece relevante para compreender como líderes precisam combinar competência estratégica (Virtù) com a capacidade de adaptação a circunstâncias imprevisíveis (Fortuna) para governar efetivamente.</p>
+            </div>
+        </div>
+
+        <!-- Questão Aberta 3 -->
+        <div class="open-question">
+            <div class="question-number">3. Compare os estados de natureza descritos por Hobbes, Locke e Rousseau, destacando como essas diferentes concepções fundamentam visões distintas sobre o contrato social e o papel do Estado.</div>
+            <button class="show-answer" onclick="toggleAnswer('answer3')">Mostrar Resposta</button>
+            <div id="answer3" class="answer">
+                <p><strong>Resposta modelo:</strong> Hobbes descreve o estado de natureza como uma "guerra de todos contra todos", o que fundamenta a necessidade de um contrato social que crie um soberano absoluto para garantir segurança. Locke, por sua vez, vê o estado de natureza como pacífico mas inseguro quanto à propriedade, levando a um contrato que preserva direitos naturais e estabelece um Estado limitado. Rousseau concebe o estado de natureza como bom e livre, sendo a sociedade que corrompe o homem, fundamentando um contrato que cria a vontade geral e um Estado que expressa a liberdade coletiva. Essas diferentes concepções resultam em modelos estatais distintos: autoridade absoluta em Hobbes, Estado de direito em Locke, e democracia direta em Rousseau.</p>
+            </div>
+        </div>
+
+        <!-- Questão Aberta 4 -->
+        <div class="open-question">
+            <div class="question-number">4. Explique a contraposição entre as visões de Estado em Hegel e Marx e como esse debate influencia as diferentes correntes do pensamento jurídico contemporâneo.</div>
+            <button class="show-answer" onclick="toggleAnswer('answer4')">Mostrar Resposta</button>
+            <div id="answer4" class="answer">
+                <p><strong>Resposta modelo:</strong> Hegel concebe o Estado como a realização da razão e da ética, representando o estágio mais elevado da vida ética e mediador de interesses particulares e universais. Marx, por outro lado, vê o Estado como expressão dos conflitos de classe e instrumento de dominação burguesa, que só perderá seu caráter opressor com a superação da sociedade de classes. Este debate influencia o Direito contemporâneo dividindo correntes entre aquelas que acreditam na reforma institucional (inspiradas em Hegel) e as que defendem a transformação estrutural (inspiradas em Marx), refletindo a tensão entre constitucionalismo formal e crítica social do Direito.</p>
+            </div>
+        </div>
+
+        <!-- Questão Aberta 5 -->
+        <div class="open-question">
+            <div class="question-number">5. Discuta o papel do proletariado como agente histórico na teoria marxista, contrastando com a visão hegeliana de realização da liberdade por meio das instituições estatais.</div>
+            <button class="show-answer" onclick="toggleAnswer('answer5')">Mostrar Resposta</button>
+            <div id="answer5" class="answer">
+                <p><strong>Resposta modelo:</strong> Para Marx, o proletariado é o agente histórico revolucionário por excelência por encarnar a contradição fundamental do capitalismo: é a classe que nada possui e, portanto, nada tem a perder. Sua libertação exige a abolição das classes sociais, o que resultaria na libertação de toda a sociedade. Em contraste, Hegel entende que a liberdade se realiza por meio do Estado racional e das instituições, não através da ação de classes sociais específicas. Enquanto Marx confia na ação coletiva e no conflito de classes como motor da história, Hegel deposita sua confiança na mediação institucional como via do progresso histórico. Esta diferença reflete a oposição fundamental entre materialismo e idealismo nas teorias políticas.</p>
+            </div>
+        </div>
+
+        <button type="button" class="submit-btn" onclick="checkAnswers()">Verificar Respostas das Questões Objetivas</button>
+    </form>
+
+    <div id="result" class="result"></div>
+
+    <script>
+        // Respostas corretas para as questões objetivas
+        const correctAnswers = {
+            q1: "b", q2: "b", q3: "b", q4: "b", q5: "a",
+            q6: "b", q7: "a", q8: "c", q9: "b", q10: "b",
+            q11: "b", q12: "b", q13: "b", q14: "b", q15: "a",
+            q16: "b", q17: "b", q18: "c", q19: "b", q20: "b",
+            q21: "b", q22: "b", q23: "c", q24: "a", q25: "b",
+            q26: "c", q27: "c", q28: "b", q29: "b", q30: "a",
+            q31: "a", q32: "b", q33: "c", q34: "b", q35: "b",
+            q36: "c", q37: "c", q38: "a", q39: "b", q40: "a"
+        };
+
+        function checkAnswers() {
+            let score = 0;
+            const totalQuestions = Object.keys(correctAnswers).length;
+            const resultDiv = document.getElementById('result');
+            
+            // Verificar cada resposta
+            for (let i = 1; i <= totalQuestions; i++) {
+                const questionName = 'q' + i;
+                const selectedOption = document.querySelector(`input[name="${questionName}"]:checked`);
+                
+                if (selectedOption) {
+                    if (selectedOption.value === correctAnswers[questionName]) {
+                        score++;
+                    }
+                }
+            }
+            
+            // Exibir resultado
+            const percentage = (score / totalQuestions) * 100;
+            resultDiv.textContent = `Você acertou ${score} de ${totalQuestions} questões (${percentage.toFixed(1)}%)`;
+            
+            if (percentage >= 70) {
+                resultDiv.className = 'result correct';
+            } else {
+                resultDiv.className = 'result incorrect';
+            }
+            
+            resultDiv.style.display = 'block';
+        }
+
+        function toggleAnswer(answerId) {
+            const answer = document.getElementById(answerId);
+            if (answer.style.display === 'block') {
+                answer.style.display = 'none';
+            } else {
+                answer.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
